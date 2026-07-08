@@ -123,6 +123,6 @@
       "?subject=" + encodeURIComponent("[Website] " + subject) +
       "&body=" + encodeURIComponent(body);
 
-    status.textContent = "Opening your email client — your message is addressed to indomituslaw@gmail.com.";
+    status.textContent = "Opening your email client. Your message is addressed to indomituslaw@gmail.com.";
   });
 })();

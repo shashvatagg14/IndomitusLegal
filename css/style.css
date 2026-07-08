@@ -123,16 +123,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: inherit;
   font: inherit;
   align-items: center;
-  gap: .6rem;
+  justify-content: flex-end;
   cursor: pointer;
   padding: .5rem 0;
+  min-width: 44px;
   min-height: 44px;
-}
-.menu-toggle-label {
-  font-size: .68rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: .16em;
 }
 .menu-toggle-bars { display: inline-flex; flex-direction: column; gap: 5px; }
 .menu-toggle-bars i {
