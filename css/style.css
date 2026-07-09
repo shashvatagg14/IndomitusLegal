@@ -493,6 +493,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .team-sub { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.team-sub--lead { margin-top: 0; }
 .team-sub-label {
   font-size: .68rem;
   font-weight: 500;
