@@ -9,9 +9,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Hanken+Grotesk:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script>
+  /* Bar Council disclaimer: gate the page until accepted (once per session). */
+  (function () {
+    var seen = false;
+    try { seen = sessionStorage.getItem("il-disclaimer") === "1"; } catch (e) {}
+    if (!seen) document.documentElement.classList.add("is-gated");
+  })();
+</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<div class="disclaimer" id="disclaimer" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" aria-describedby="disclaimerBody">
+  <div class="disclaimer-panel">
+    <div class="disclaimer-mark">
+      <img src="assets/knot-alpha.png" alt="" width="612" height="519">
+      <span>Indomitus Legal</span>
+    </div>
+    <p class="disclaimer-sub">Advocates&ensp;|&ensp;Legal Advisors</p>
+    <h2 class="disclaimer-title" id="disclaimerTitle">Disclaimer</h2>
+    <div class="disclaimer-body" id="disclaimerBody">
+      <p>The Bar Council of India does not permit advocates to solicit work or advertise in any form or manner. By clicking &ldquo;Enter Site&rdquo; below, you acknowledge and confirm that:</p>
+      <ul>
+        <li>there has been no advertisement, personal communication, solicitation, invitation or inducement of any kind by Indomitus Legal or any of its members to solicit work through this website;</li>
+        <li>you are seeking information about Indomitus Legal of your own accord and for your own use;</li>
+        <li>the content of this website is for general information only, does not constitute legal advice and does not create an advocate&ndash;client relationship;</li>
+        <li>Indomitus Legal is not liable for any consequence of any action taken by relying on the material or information on this website.</li>
+      </ul>
+      <p>The contents of this website are the intellectual property of Indomitus Legal.</p>
+    </div>
+    <button type="button" class="disclaimer-enter" id="disclaimerEnter">Enter Site</button>
+  </div>
+</div>
 
 <header class="site-header" id="siteHeader">
   <a class="header-mark" href="#top" aria-label="Indomitus Legal, home">
@@ -22,7 +52,7 @@
     <a href="#firm">The Firm</a>
     <a href="#expertise">Expertise</a>
     <a href="#team">Our Team</a>
-    <a href="#outcomes">Outcomes</a>
+    <a href="#media">In the Media</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
@@ -35,7 +65,7 @@
     <a href="#firm">The Firm</a>
     <a href="#expertise">Expertise</a>
     <a href="#team">Our Team</a>
-    <a href="#outcomes">Outcomes</a>
+    <a href="#media">In the Media</a>
     <a href="#contact">Contact</a>
   </nav>
   <p class="mobile-menu-foot">Advocates&nbsp;|&nbsp;Legal Advisors · Mumbai · New Delhi</p>
@@ -177,42 +207,44 @@
     </div>
 
     <div class="team-sub team-sub--lead">
-      <p class="team-sub-label">Partners</p>
+      <p class="team-sub-label">Team</p>
       <ul class="team-grid">
-      <li class="person reveal">
-        <figure class="person-photo"><img src="assets/sujoy-mukherji.jpg" alt="Sujoy Subroto Mukherji" loading="lazy" width="649" height="900"></figure>
-        <h3 class="person-name">Sujoy Subroto Mukherji</h3>
-        <p class="person-role">Partner</p>
-        <p class="person-bio">Advises on high-stakes disputes across intellectual property, media &amp; entertainment, commercial arbitration and technology law, including landmark personality-rights injunctions and major OTT and content disputes.</p>
-        <p class="person-creds">Rising Star, Asialaw 2025&ensp;·&ensp;Recommended Lawyer, Legal 500</p>
-      </li>
-      <li class="person reveal">
-        <figure class="person-photo"><img src="assets/shashvat-aggarwal.jpg" alt="Shashvat Aggarwal" loading="lazy" width="550" height="712"></figure>
-        <h3 class="person-name">Shashvat Aggarwal</h3>
-        <p class="person-role">Partner</p>
-        <p class="person-bio">A disputes and litigation specialist advising leading banks, corporates, developers and high-net-worth individuals across commercial disputes, insolvency and white-collar matters.</p>
-        <p class="person-creds">Known for decisive litigation planning and composure under pressure</p>
-      </li>
-      <li class="person reveal">
-        <figure class="person-photo"><img src="assets/aman-pathak.jpg" alt="Aman Pathak" loading="lazy" width="651" height="900"></figure>
-        <h3 class="person-name">Aman Pathak</h3>
-        <p class="person-role">Partner, Litigation · New Delhi</p>
-        <p class="person-bio">A results-driven litigation specialist with a commanding courtroom presence across civil, criminal, commercial, matrimonial and arbitration matters, appearing before trial courts, High Courts and specialised tribunals. Leads the firm's Delhi vertical.</p>
-        <p class="person-creds">Meticulous preparation · persuasive advocacy · strategic precision</p>
-      </li>
-      <li class="person reveal">
-        <figure class="person-photo"><img src="assets/sanket-jain.jpg" alt="Sanket Jain" loading="lazy" width="743" height="900"></figure>
-        <h3 class="person-name">Sanket Jain</h3>
-        <p class="person-role">Head, General Corporate</p>
-        <p class="person-bio">Advises corporates, multinationals and private equity funds on cross-border and domestic M&amp;A, due diligence and joint ventures, with a full employment-law practice and forensic, white-collar investigations.</p>
-        <p class="person-creds">India's Future Legal Leaders, IBLJ 2026&ensp;·&ensp;India's Super 50 Lawyers, ALB 2023</p>
-      </li>
-    </ul>
-    </div>
-
-    <div class="team-sub">
-      <p class="team-sub-label">Consultants</p>
-      <ul class="team-grid">
+        <li class="person reveal">
+          <figure class="person-photo"><img src="assets/sujoy-mukherji.jpg" alt="Sujoy Subroto Mukherji" loading="lazy" width="780" height="1040"></figure>
+          <h3 class="person-name">Sujoy Subroto Mukherji</h3>
+          <p class="person-role">Partner</p>
+          <p class="person-bio">Represents and advises clients in complex, high-stakes disputes across Intellectual Property, Media &amp; Entertainment, Technology &amp; Gaming, Commercial Litigation and Arbitration, with experience in landmark personality rights cases, content protection, film release disputes and high-value commercial claims.</p>
+          <p class="person-creds">Rising Star, Asialaw 2025&ensp;·&ensp;Recommended Lawyer, Legal 500</p>
+        </li>
+        <li class="person reveal">
+          <figure class="person-photo"><img src="assets/shashvat-aggarwal.jpg" alt="Shashvat Aggarwal" loading="lazy" width="780" height="1040"></figure>
+          <h3 class="person-name">Shashvat Aggarwal</h3>
+          <p class="person-role">Partner</p>
+          <p class="person-bio">Advises leading banks, corporates, real estate developers and high-net-worth individuals on complex commercial disputes, insolvency, white-collar matters and real estate transactions and advisory. His practice combines litigation expertise with transactional experience and commercially focused legal counsel.</p>
+          <p class="person-creds">Known for decisive litigation planning and composure under pressure</p>
+        </li>
+        <li class="person reveal">
+          <figure class="person-photo"><img src="assets/aman-pathak.jpg" alt="Aman Pathak" loading="lazy" width="651" height="900"></figure>
+          <h3 class="person-name">Aman Pathak</h3>
+          <p class="person-role">Partner, Litigation · New Delhi</p>
+          <p class="person-bio">A results-driven litigation specialist with a commanding courtroom presence across civil, criminal, commercial, matrimonial and arbitration matters, appearing before trial courts, High Courts and specialised tribunals. Leads the firm's Delhi vertical.</p>
+          <p class="person-creds">Meticulous preparation · persuasive advocacy · strategic precision</p>
+        </li>
+      </ul>
+      <ul class="team-grid team-grid-four team-grid-follow">
+        <li class="person reveal">
+          <figure class="person-photo"><img src="assets/lokesh-kansal.jpg" alt="Lokesh Kansal" loading="lazy" width="780" height="1040"></figure>
+          <h3 class="person-name">Lokesh Kansal</h3>
+          <p class="person-role">Counsel</p>
+          <p class="person-bio">Practises before the Bombay High Court and other courts at Mumbai across civil commercial disputes, real estate and IP litigation, arbitration, tenders and writs, Consumer matters, Labour and Employment and criminal matters, and advises on IP, media, real estate contracts.</p>
+        </li>
+        <li class="person reveal">
+          <figure class="person-photo"><img src="assets/sanket-jain.jpg" alt="Sanket Jain" loading="lazy" width="743" height="900"></figure>
+          <h3 class="person-name">Sanket Jain</h3>
+          <p class="person-role">Consultant</p>
+          <p class="person-bio">Advises corporates, multinationals and private equity funds on cross-border and domestic M&amp;A, due diligence and joint ventures, with a full employment-law practice and forensic, white-collar investigations.</p>
+          <p class="person-creds">India's Future Legal Leaders, IBLJ 2026&ensp;·&ensp;India's Super 50 Lawyers, ALB 2023</p>
+        </li>
         <li class="person reveal">
           <figure class="person-photo"><img src="assets/deepak-deshmukh.jpg" alt="Deepak Deshmukh" loading="lazy" width="400" height="400"></figure>
           <h3 class="person-name">Deepak Deshmukh</h3>
@@ -228,11 +260,7 @@
           <p class="person-creds">Recommended Lawyer IP &amp; TMT, Legal 500 2025&ensp;·&ensp;Emerging Lawyer of the Year, INBA 2024</p>
         </li>
       </ul>
-    </div>
-
-    <div class="team-sub">
-      <p class="team-sub-label">Associates</p>
-      <ul class="team-grid team-grid-small">
+      <ul class="team-grid team-grid-small team-grid-follow">
         <li class="person reveal">
           <figure class="person-photo"><img src="assets/eshna-bajpai.jpg" alt="Eshna Bajpai" loading="lazy" width="705" height="611"></figure>
           <h3 class="person-name">Eshna Bajpai</h3>
@@ -255,74 +283,39 @@
     </div>
   </section>
 
-  <!-- ============ OUTCOMES ============ -->
-  <section class="section" id="outcomes">
+  <!-- ============ IN THE MEDIA ============ -->
+  <section class="section" id="media">
     <div class="section-head">
-      <p class="section-label">Selected Outcomes</p>
+      <p class="section-label">In the Media</p>
       <div class="section-body reveal">
-        <p class="section-lede">Results that have shaped industry standards and jurisprudence, each drawn from matters our lawyers have led.</p>
+        <p class="section-lede">Matters our lawyers have argued and advised on, as reported in the legal press.</p>
       </div>
     </div>
 
-    <ul class="outcomes-list">
-      <li class="outcome reveal">
-        <p class="outcome-lead">First&#8209;of&#8209;its&#8209;kind</p>
-        <div class="outcome-detail">
-          <h3>AI &amp; personality rights</h3>
-          <p>Pioneering court orders protecting leading film and public figures from deepfakes and the unauthorised use of their name, voice and likeness.</p>
-        </div>
+    <ul class="press-grid">
+      <li class="press-card reveal">
+        <a href="https://lawbeat.in/news-updates/bombay-high-court-refuses-to-stop-release-of-marathi-film-bandhu-says-producer-must-first-seek-leave-to-sue-1653876" target="_blank" rel="noopener">
+          <figure class="press-img"><img src="assets/press/lawbeat-bandhu.jpg" alt="" loading="lazy" width="1200" height="676"></figure>
+          <p class="press-meta">LawBeat<span aria-hidden="true">&ensp;·&ensp;</span><time datetime="2026-11-21">21 Nov 2026</time></p>
+          <h3 class="press-title">Bombay High Court Refuses to Stop Release of Marathi Film &ldquo;Bandhu&rdquo;, Says Producer Must First Seek Leave to Sue</h3>
+          <span class="press-more">Read the report<span class="press-arrow" aria-hidden="true">&nbsp;&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+        </a>
       </li>
-      <li class="outcome reveal">
-        <p class="outcome-lead">Financial recovery</p>
-        <div class="outcome-detail">
-          <h3>Commercial suits &amp; enforcement</h3>
-          <p>We help clients recover money owed to them, filing commercial suits and recovery proceedings and securing injunctions that protect assets until outstanding dues are paid.</p>
-        </div>
+      <li class="press-card reveal">
+        <a href="https://thebarbulletin.com/bombay-high-court-carry-on-jatta-4-film-dispute/" target="_blank" rel="noopener">
+          <figure class="press-img"><img src="assets/press/barbulletin-carry-on-jatta-4.jpg" alt="" loading="lazy" width="1024" height="600"></figure>
+          <p class="press-meta">The Bar Bulletin<span aria-hidden="true">&ensp;·&ensp;</span><time datetime="2026-05-09">9 May 2026</time></p>
+          <h3 class="press-title">Bombay HC Declines Urgent Ad-Interim Relief Sought by Reliance Against &lsquo;Carry On Jatta 4&rsquo;; Allows Reliance to Cure Defects</h3>
+          <span class="press-more">Read the report<span class="press-arrow" aria-hidden="true">&nbsp;&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+        </a>
       </li>
-      <li class="outcome reveal">
-        <p class="outcome-lead">Supreme Court</p>
-        <div class="outcome-detail">
-          <h3>Free-speech victory</h3>
-          <p>Quashed criminal proceedings over OTT content, establishing that profanity is not, per se, obscenity.</p>
-        </div>
-      </li>
-      <li class="outcome reveal">
-        <p class="outcome-lead">92 rogue sites</p>
-        <div class="outcome-detail">
-          <h3>Anti-piracy injunction</h3>
-          <p>A dynamic &lsquo;John Doe&rsquo; order blocking 92 rogue websites to protect a marquee OTT franchise ahead of a high-profile release.</p>
-        </div>
-      </li>
-    </ul>
-    <p class="outcomes-foot reveal">Recognised by Asialaw 2025 &amp; Legal 500&ensp;·&ensp;₹700 crore+ aggregate dispute exposure handled</p>
-  </section>
-
-  <!-- ============ QUOTES ============ -->
-  <section class="section section-quotes" aria-label="What our clients say">
-    <div class="section-head">
-      <p class="section-label">What Our Clients Say</p>
-    </div>
-    <ul class="quotes-grid">
-      <li class="quote reveal">
-        <blockquote>
-          <p>The team has a deep understanding of the law and an astonishing ability to articulate complex problems simply and clearly. The reliable firm you'd always want on your side.</p>
-        </blockquote>
-        <p class="quote-name">A.&nbsp;Seshan</p>
-        <p class="quote-title">Legal Counsel, Netflix</p>
-      </li>
-      <li class="quote reveal">
-        <blockquote>
-          <p>In the litigation to protect our family's legacy, the team guided us with clarity and patience, a trusted advisor and a reliable ally.</p>
-        </blockquote>
-        <p class="quote-name">Priti Sinha</p>
-        <p class="quote-title">Partner, Vinay Pictures · Director, Reel Life Entertainment</p>
-      </li>
-      <li class="quote reveal">
-        <blockquote>
-          <p>Clarity, diligence and responsiveness on every brief: a practical, solution-oriented mindset that is invaluable in high-stakes, time-sensitive matters.</p>
-        </blockquote>
-        <p class="quote-name">Megha Sharma</p>
-        <p class="quote-title">Legal Director, Contagious Online Media Network</p>
+      <li class="press-card reveal">
+        <a href="https://thebarbulletin.com/nclt-sarfaesi-recovery-no-bar-personal-guarantor-insolvency/" target="_blank" rel="noopener">
+          <figure class="press-img"><img src="assets/press/barbulletin-nclt-sarfaesi.jpg" alt="" loading="lazy" width="1024" height="600"></figure>
+          <p class="press-meta">The Bar Bulletin<span aria-hidden="true">&ensp;·&ensp;</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+          <h3 class="press-title">Co-Borrower Liability Is Different from Personal Guarantee Liability; NCLT Holds SARFAESI Recovery Is No Bar to Insolvency Proceedings</h3>
+          <span class="press-more">Read the report<span class="press-arrow" aria-hidden="true">&nbsp;&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></span>
+        </a>
       </li>
     </ul>
   </section>
@@ -358,7 +351,7 @@
           <a href="#firm">The Firm</a>
           <a href="#expertise">Expertise</a>
           <a href="#team">Our Team</a>
-          <a href="#outcomes">Outcomes</a>
+          <a href="#media">In the Media</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
