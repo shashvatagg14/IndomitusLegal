@@ -434,8 +434,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transition: grid-template-rows .5s var(--ease-smooth);
 }
 .acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
-.acc-panel-inner { overflow: hidden; }
-.acc-panel-inner { padding-bottom: 1.8rem; }
+.acc-panel-inner { overflow: hidden; min-height: 0; }
+/* spacing lives inside the clipped box so a closed panel is truly 0 high */
+.acc-panel-inner p:last-child { margin-bottom: 1.8rem; }
 .acc-panel-inner p {
   max-width: 46em;
   font-size: .95rem;
