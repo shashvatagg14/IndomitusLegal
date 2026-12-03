@@ -3,6 +3,33 @@
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Bar Council disclaimer gate ---------- */
+  var root = document.documentElement;
+  var gate = document.getElementById("disclaimer");
+  var enterBtn = document.getElementById("disclaimerEnter");
+  if (gate && enterBtn && root.classList.contains("is-gated")) {
+    var mainEl = document.getElementById("top");
+    var headerEl = document.getElementById("siteHeader");
+    [mainEl, headerEl].forEach(function (el) { if (el) el.setAttribute("aria-hidden", "true"); });
+    setTimeout(function () { enterBtn.focus({ preventScroll: true }); }, 50);
+
+    gate.addEventListener("keydown", function (e) {
+      if (e.key === "Tab") { e.preventDefault(); enterBtn.focus(); }
+    });
+
+    enterBtn.addEventListener("click", function () {
+      try { sessionStorage.setItem("il-disclaimer", "1"); } catch (e) {}
+      [mainEl, headerEl].forEach(function (el) { if (el) el.removeAttribute("aria-hidden"); });
+      function done() {
+        root.classList.remove("is-gated", "gate-leaving");
+        window.scrollTo(0, 0);
+      }
+      if (reducedMotion) { done(); return; }
+      root.classList.add("gate-leaving");
+      setTimeout(done, 450);
+    });
+  }
+
   /* ---------- Header: solid after leaving the hero ---------- */
   var header = document.getElementById("siteHeader");
   var hero = document.querySelector(".hero");
